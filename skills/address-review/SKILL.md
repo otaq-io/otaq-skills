@@ -28,8 +28,10 @@ and end your stage. If you end your turn without either, Otaq types a reminder i
    below. They add to these steps; they never remove getting the context (step 1) or ending your stage (step 6).
 3. **Read the line comments:** run `otaq review feedback`. It prints the line comments of the latest round, by file
    and line (a "removed line" comment is about a line your change deleted). For a ticket with an open PR it then
-   lists the PR's unresolved review comments; address them too. When Otaq's message names no line comments or PR
-   comments, the user's comment in `prime` is all the feedback.
+   lists the PR's unresolved review comments; address them too. When the ticket has several repos, the comments
+   come per repo's PR ("frontend PR #31 · unresolved comments"): fix each in that repo, and commit in each repo you
+   changed. When Otaq's message names no line comments or PR comments, the user's comment in `prime` is all the
+   feedback.
 4. **Fix every comment**, the user's comment included. If a comment is unclear, or you disagree with it, ask the user
    (see below) instead of guessing. Keep to the feedback and the ticket; file anything else as a new ticket.
 

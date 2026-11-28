@@ -131,6 +131,31 @@ or Azure DevOps, push nothing and tell the user, as step 3 says.
 9. **Report the PR:** `otaq pr opened <url>`, for example
    `otaq pr opened https://github.com/acme/shop-web/pull/481`. The ticket then shows "PR #481 open". End your turn.
 
+## When the ticket has several repos
+
+`otaq prime`'s "Pull request" section then has a **Repos** line instead of one provider and target: every repo the
+ticket changed, its folder in the ticket's room, and what it takes. A one-repo ticket has none, and none of this
+applies.
+
+- **One PR per repo marked PR**, each into the target branch its line names, with the provider its line names (each
+  repo's provider comes from its own `origin`; step 3's check is per repo). The branch name, title and description
+  confirmed are the same for every repo; each repo's commits are listed with their repo, and all of them are in the
+  proposal, in the order `prime` lists them.
+- **Run git and `gh` / `az` inside that repo's folder** (`git -C backend push -u origin <branch>`, or `cd backend`
+  first). Push every repo first, waiting for each push as step 8 says, then open the PRs.
+- **Each PR links the ticket's other PRs**: once all are open, add a line to each description, for example
+  `Part of SHOP-40, with frontend #31.` (edit it with `gh pr edit <n> --body-file …` or
+  `az repos pr update --id <n> --description …`). When the order to merge them matters (frontend needs backend's new
+  API), say it in the PR that must wait: `Merge after backend #12.` Otherwise write no order: it is advice for the
+  reviewers, and Otaq keeps none.
+- **A repo that says "no remote"** (the home, with no `origin`) was merged locally by Otaq on Approve: open no PR for
+  it and push nothing there.
+- **Report each PR with its repo:** `otaq pr opened <url> --repo backend`, then the next. The ticket shows "PR open"
+  once every repo's PR is reported; until then `otaq pr opened` says which repo it recorded. Otaq checks each repo's
+  push on that repo's remote.
+- If one repo's push or PR fails, tell the user which repo with `otaq ask human --stdin` and end your turn, as step 8
+  says; report the PRs that did open first.
+
 ## Rules
 
 - **Never push before Otaq tells you the proposal is confirmed.** Turn 1 only proposes.
