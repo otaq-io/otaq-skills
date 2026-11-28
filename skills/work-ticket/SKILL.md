@@ -109,7 +109,9 @@ the skill `/tuq:product-spec`"; `$tuq:product-spec` on Codex; or the user's own,
 skill** decides **what** the stage produces and how it is worked out: its questions, its documents and checks, its
 shape (one question at a time, draft then discuss). **This skill decides how the work meets Otaq**: how the user is
 asked, when the work is committed, whether anything is pushed, and how the stage ends. A task skill is written for a
-plain terminal, so where the two disagree about how, this skill wins; about what, the task skill wins. The Agent
+plain terminal, so where the two disagree about how, this skill wins; about what, the task skill wins. A repo's own
+skill (`backend:run-tests`, when the ticket has several repos) is named with its file ("read
+backend/…/run-tests/SKILL.md and follow it"), and Otaq types that line instead of a command. The Agent
 instructions and the project's notes apply to both.
 
 1. **First turn: get the context, then end your turn.** Run `otaq prime` and read all of it, and open the reports
@@ -602,6 +604,26 @@ QUESTION
 - Never invent options for an open question.
 - The question text always goes through stdin; only the short labels and notes are arguments.
 - The user's Agent instructions take precedence over this guidance.
+
+## When the ticket has several repos
+
+`otaq prime` then has a **"## Repos"** section: every repo of the project, its folder in the ticket's room, its
+instruction files and its skills. A one-repo ticket has none, and none of this applies.
+
+- **Each repo is its own git repository** on the ticket's branch. Run git inside the repo you work in
+  (`git -C backend status`); with a home, the folder you start in is the home's own repo, whose git doesn't see the
+  others.
+- **Read a repo's instruction files** (`backend/AGENTS.md`, `backend/CLAUDE.md`) before you change anything in it,
+  and follow them there, even when the folder you start in has other rules.
+- **A repo's skills** are listed by repo ("backend · run-tests: … Read backend/…/run-tests/SKILL.md and follow it
+  when relevant"): read the file when the work calls for it. Two repos' skills of one name are different
+  skills; use the one of the repo you work in.
+- **Commit in each repo you changed**, with Otaq's `commit` skill, which goes through them one by one. Nothing may stay
+  uncommitted in any repo; leave a repo you didn't change alone.
+- **Without a home**, the folder you start in belongs to no repo and isn't kept: anything that should be delivered,
+  documents too, goes inside a repo (pick the one it belongs with). Your own scratch notes may stay there.
+- **Prove the repos work together** where one calls another (the frontend against the backend's changed API): run
+  each changed repo's own tests, and say in your comment which repos you changed.
 
 ## Rules
 
