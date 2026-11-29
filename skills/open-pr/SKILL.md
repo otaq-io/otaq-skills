@@ -98,7 +98,7 @@ or Azure DevOps, push nothing and tell the user, as step 3 says.
    - **GitHub:**
 
      ```sh
-     git push -u origin otaq/SHOP-18-login-redirect
+     git push origin otaq/SHOP-18-login-redirect
      gh pr create --base main --head otaq/SHOP-18-login-redirect \
        --title "SHOP-18 Login redirect" --body-file /tmp/SHOP-18-pr.md
      ```
@@ -107,12 +107,14 @@ or Azure DevOps, push nothing and tell the user, as step 3 says.
    - **Azure DevOps:**
 
      ```sh
-     git push -u origin otaq/SHOP-18-login-redirect
+     git push origin otaq/SHOP-18-login-redirect
      az repos pr create --source-branch otaq/SHOP-18-login-redirect --target-branch main \
        --title "SHOP-18 Login redirect" --description "$(cat /tmp/SHOP-18-pr.md)" --output json
      ```
 
      The PR's URL is the repository's `webUrl` from that JSON, then `/pullrequest/` and its `pullRequestId`.
+
+   Push without `-u`: Otaq sets the branch's upstream itself once you report the PR (step 9).
 
    **Wait for the push to finish** before you open the PR, however long the project's pre-push hook takes (it may
    run tests for minutes), and report only what git really said; if your shell stopped waiting first, check what
@@ -141,7 +143,7 @@ applies.
   repo's provider comes from its own `origin`; step 3's check is per repo). The branch name, title and description
   confirmed are the same for every repo; each repo's commits are listed with their repo, and all of them are in the
   proposal, in the order `prime` lists them.
-- **Run git and `gh` / `az` inside that repo's folder** (`git -C backend push -u origin <branch>`, or `cd backend`
+- **Run git and `gh` / `az` inside that repo's folder** (`git -C backend push origin <branch>`, or `cd backend`
   first). Push every repo first, waiting for each push as step 8 says, then open the PRs.
 - **Each PR links the ticket's other PRs**: once all are open, add a line to each description, for example
   `Part of SHOP-40, with frontend #31.` (edit it with `gh pr edit <n> --body-file …` or
