@@ -102,6 +102,22 @@ the worktree: your check runs' output goes there (see "Long output").
    the flow may merge without a PR. Each verdict replaces this check's earlier unticked ones, so list again the ones
    that still apply. Something you could check but didn't is not a manual check: run it.
 
+## When the ticket has several repos
+
+`otaq prime --validate` then has a **"## Repos"** section: every repo, its folder in the ticket's room, its
+instruction files and its skills. A one-repo ticket has none, and none of this applies. You are still one checker
+for the whole ticket.
+
+- **Judge every repo the ticket changed**, together. Run git inside each repo (`git -C backend diff`), and read a
+  repo's instruction files before you judge its changes: its rules hold there.
+- **Run each changed repo's own tests and checks**, as that repo's instructions and skills say (its listed
+  `run-tests` skill, say: read its file and follow it). Two repos' skills of one name are different skills.
+- **Check that the repos work together where one calls another:** the frontend against the backend's changed API, a
+  shared type, a config key both read. Each repo passing its own tests isn't enough: a call that no longer matches
+  the other side fails the ticket. On a big change you may use your tool's own subagents, one per repo, and judge
+  their results together.
+- Without a home, a file left in the starting folder belongs to no repo and isn't delivered: note it.
+
 ## A problem that belongs to an earlier stage
 
 Some problems aren't the agent's to fix: they belong to an **earlier stage** of the flow (`prime --validate` lists

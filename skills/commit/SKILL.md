@@ -32,6 +32,11 @@ any file is uncommitted, and the user reviews and merges only what is committed.
    git commit -m "SHOP-19: add the price table with sorting"
    ```
 
+   **When the ticket has several repos** (`otaq prime` lists them under "Repos"), each is its own git repository:
+   do steps 1 to 4 inside every repo you changed (`git -C backend status`, `git -C backend commit …`), following that
+   repo's own commit rules, and leave a repo you didn't change alone. Without a home, the folder you start in belongs
+   to no repo and is never committed: anything that should be delivered goes inside a repo.
+
 5. The user's git hooks and settings apply. If a hook rejects the commit, fix the problem and commit again; never use
    `--no-verify`.
    A hook that asks a question in the terminal (it reads from `/dev/tty`: its output says "/dev/tty: No such device
@@ -39,8 +44,8 @@ any file is uncommitted, and the user reviews and merges only what is committed.
    retry. Ask the user with `otaq ask human --stdin`, starting with "Your pre-commit hook asks a question in the
    terminal; Otaq can't answer it. Make the hook skip its question when there's no terminal, or do this step by hand."
    (with the real hook's name), then what the hook said, and ask how to go on.
-6. Check that `git status` is clean. **Don't push unless the user asks**, in the ticket, a comment or a message in
-   this session: a plain request is enough. When you push, wait for `git push` to finish, however long the project's
+6. Check that `git status` is clean, in every repo you changed when there are several.
+   **Don't push unless the user asks**, in the ticket, a comment or a message in this session: a plain request is enough. When you push, wait for `git push` to finish, however long the project's
    pre-push hook takes, and report what it really said; if your shell stopped waiting first, check what reached the
    remote (`git ls-remote origin <branch>`) before you report. If a pre-push hook refuses the push, never use
    `--no-verify`: tell the user what the hook said and ask how to go on with `otaq ask human --stdin`. A pre-push hook

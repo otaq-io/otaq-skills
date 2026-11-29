@@ -74,6 +74,19 @@ without a verdict (once the task skill has run) leaves the ticket waiting for th
    service you can't reach) goes in `--manual-check "<what to check>"`, one per check, on `check pass` or
    `check fail`: the user sees them at review.
 
+## When the ticket has several repos
+
+`otaq prime --validate` then has a **"## Repos"** section: every repo, its folder in the ticket's room, its
+instruction files and its skills. A one-repo ticket has none, and none of this applies. You are still one checker
+for the whole ticket, and the task skill's subject is the change in every repo the ticket changed.
+
+- Run git inside each repo (`git -C backend diff`), and read a repo's instruction files before you judge its changes.
+- Run each changed repo's own tests and checks, as its instructions and listed skills say, and check that the repos
+  still work together where one calls another (the frontend against the backend's changed API). Each repo passing
+  its own tests isn't enough.
+- A task skill that is a repo's own (`backend:run-tests`) is named with its file under "## Your stage"; Otaq types
+  "Read … and follow it" in place of a command.
+
 ## A problem that belongs to an earlier stage
 
 A product gap no Product spec settled, or an approach a Tech spec should have decided, isn't the agent's to fix. Don't

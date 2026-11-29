@@ -92,6 +92,19 @@ nothing is pushed.
    `otaq pr opened https://github.com/acme/shop-web/pull/481`. The ticket waits in the flow's last stage as "PR
    open". End your turn.
 
+## When the ticket has several repos
+
+`otaq prime`'s "Pull request" section then lists the repos the ticket changed, with each repo's PR. A one-repo ticket
+has no such list, and none of this applies.
+
+- **Push in each repo that has new commits** (`prime` lists each new commit with its repo), from inside that repo's
+  folder (`git -C frontend push origin <branch>`), to the PR its line names. Leave a repo with nothing new alone.
+- **A repo marked PR with no PR yet** gets its PR now, as Otaq's `open-pr` skill opens one: into the target its line
+  names, with the confirmed title and description, linking the ticket's other PRs.
+- **A repo that says "no remote"**, or whose PR was marked merged or closed, takes nothing.
+- **Report each PR you pushed to or opened with its repo:** `otaq pr opened <url> --repo frontend`. Otaq checks each
+  repo's push on that repo's remote.
+
 ## Rules
 
 - **Never push before Otaq tells you the push is confirmed**, and never with `--force` or `--no-verify`.
